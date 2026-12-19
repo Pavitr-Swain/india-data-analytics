@@ -1,0 +1,11 @@
+{
+  "rows": 45162,
+  "avg_mins": 26.3,
+  "traffic_low": 21.3,
+  "traffic_jam": 31.2,
+  "single_order_mins": 22.9,
+  "batched_2plus_mins": 41.6,
+  "corr_distance_time": 0.32,
+  "insight": "Batching, not distance, is the silent SLA killer: orders carried with 2+ other deliveries average 41.6 min vs 22.9 min solo, a bigger penalty than Jam traffic (31.2 vs 21.3 min in Low).",
+  "recommendation": "Cap batching at 1 extra order during peak/Jam conditions and price the promise time by traffic state, not distance alone."
+}

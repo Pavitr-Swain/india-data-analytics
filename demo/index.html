@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>India Data Analytics — Pavitr Kumar Swain</title>
+<meta name="description" content="Six data analytics projects on Indian food delivery, UPI, Airbnb, employment, inflation and churn. Python, SQL, one insight per project.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#1a2332;font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{padding:72px 0 40px;border-bottom:3px solid #1a2332}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b45309;margin:0 0 10px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:0 0 18px;font-weight:400}
+.sub{font-size:20px;line-height:1.55;color:#3f4a5a;max-width:760px}
+.meta{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#64748b;margin-top:26px}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid #ddd6c9;font-family:Helvetica,Arial,sans-serif;font-size:14px}
+nav a{color:#1a2332;text-decoration:none}nav a:hover{color:#b45309}
+section{display:grid;grid-template-columns:80px 1fr;gap:24px;padding:56px 0;border-bottom:1px solid #ddd6c9}
+.num{font-size:44px;color:#c9bfa8}
+h2{font-size:clamp(28px,4vw,42px);margin:0 0 6px;font-weight:400}
+.q{font-style:italic;color:#3f4a5a;font-size:19px;margin:0 0 24px}
+img{width:100%;height:auto;border:1px solid #e5e0d3;background:#fff}
+blockquote{font-size:clamp(20px,2.6vw,27px);line-height:1.45;margin:28px 0;padding-left:22px;border-left:4px solid #b45309}
+p{font-size:17px;line-height:1.65} .method{color:#64748b;font-size:15px}
+code{font-size:13px;background:#f0ece2;padding:2px 6px}
+footer{padding:44px 0 64px;color:#64748b;font-size:15px;line-height:1.7}
+@media(max-width:700px){section{grid-template-columns:1fr}.num{font-size:28px}}
+</style></head><body><div class="wrap">
+<header><p class="kicker">Data Analytics · Python · SQL</p>
+<h1>Six questions about India,<br>answered with data.</h1>
+<p class="sub">Food delivery, UPI payments, short-term rentals, employment, inflation and customer churn — each project asks one business question, shows the evidence, and ends with one insight and a recommendation.</p>
+<p class="meta">Pavitr Kumar Swain · Data Services Engineer, TCS · Hyderabad / Bengaluru</p></header>
+<nav><a href="#01_food_delivery">01 Food Delivery</a><a href="#02_upi_trends">02 UPI Trends</a><a href="#03_airbnb">03 Airbnb Market</a><a href="#04_india_employment_plfs">04 India Employment — PLFS</a><a href="#05_state_inflation_cpi">05 State-wise Inflation — CPI</a><a href="#06_telco_churn">06 Telco Churn</a></nav>
+
+<section id="01_food_delivery">
+ <div class="num">01</div>
+ <div>
+  <p class="kicker">Real data</p><h2>Food Delivery</h2><p class="q">Why do orders run late?</p>
+  <img src="charts/delivery_time_drivers.jpg" alt="Food Delivery chart">
+  <blockquote>Batching, not distance, is the silent SLA killer: orders carried with 2+ other deliveries average 41.6 min vs 22.9 min solo, a bigger penalty than Jam traffic (31.2 vs 21.3 min in Low).</blockquote>
+  <p><strong>Recommendation.</strong> Cap batching at 1 extra order during peak/Jam conditions and price the promise time by traffic state, not distance alone.</p>
+  <p class="method"><strong>Method &amp; source.</strong> 45,162 real delivery records (Kaggle: Gaurav Malik food delivery dataset). Cleaned traffic labels, parsed delivery minutes, computed restaurant→customer distance (haversine), compared traffic states vs rider batching. Code: <code>projects/01_food_delivery/analysis.py</code> · SQL: <code>projects/01_food_delivery/queries.sql</code></p>
+ </div>
+</section>
+<section id="02_upi_trends">
+ <div class="num">02</div>
+ <div>
+  <p class="kicker">Real published aggregates (NPCI)</p><h2>UPI Trends</h2><p class="q">What is actually driving UPI growth?</p>
+  <img src="charts/upi_growth.jpg" alt="UPI Trends chart">
+  <blockquote>UPI growth is a small-ticket story: volume rose 94.1% (2023-25) while value rose 63.9%, so the average ticket fell from Rs 1555 to Rs 1313 - chai-stall payments, not big transfers, drive the rail.</blockquote>
+  <p><strong>Recommendation.</strong> Fintechs should optimise for sub-Rs 500 merchant payments (speed, offline tolerance, vernacular UX), not high-value transfer features.</p>
+  <p class="method"><strong>Method &amp; source.</strong> NPCI published annual volume/value (2023–2025). Derived average ticket size to separate small-ticket merchant growth from high-value transfers. Code: <code>projects/02_upi_trends/analysis.py</code> · SQL: <code>projects/02_upi_trends/queries.sql</code></p>
+ </div>
+</section>
+<section id="03_airbnb">
+ <div class="num">03</div>
+ <div>
+  <p class="kicker">Real data (Bangkok)</p><h2>Airbnb Market</h2><p class="q">Is Airbnb still a spare-room economy?</p>
+  <img src="charts/airbnb_market.jpg" alt="Airbnb Market chart">
+  <blockquote>This is no longer a spare-room economy: 66.9% of Bangkok listings are entire homes and 68.8% belong to hosts running 5+ listings - professional operators, competing with hotels.</blockquote>
+  <p><strong>Recommendation.</strong> Hosts should benchmark against serviced apartments (not other hosts) on price and minimum-stay rules; regulators should treat multi-listing hosts as businesses.</p>
+  <p class="method"><strong>Method &amp; source.</strong> Inside Airbnb Bangkok snapshot (22 Sep 2026, CC BY 4.0) — no Indian city is published in the current Inside Airbnb release, so Bangkok is used and labelled. 28,523 listings after price filtering. Code: <code>projects/03_airbnb/analysis.py</code> · SQL: <code>projects/03_airbnb/queries.sql</code></p>
+ </div>
+</section>
+<section id="04_india_employment_plfs">
+ <div class="num">04</div>
+ <div>
+  <p class="kicker">Real published aggregates (MoSPI)</p><h2>India Employment — PLFS</h2><p class="q">Who is joining India's workforce?</p>
+  <img src="charts/plfs_trends.jpg" alt="India Employment — PLFS chart">
+  <blockquote>India's participation story is a women's story: female LFPR jumped 23.3% to 41.7% (2017-18 to 2023-24) while unemployment fell 6.0% to 3.2% - the next question is job quality, not job count.</blockquote>
+  <p><strong>Recommendation.</strong> Policy and hiring programmes should target formalising women's work (regular wages, social security) rather than only counting participation.</p>
+  <p class="method"><strong>Method &amp; source.</strong> MoSPI PLFS published aggregates (usual status, age 15+). Microdata needs a free account, so no microdata is claimed; 2025 revamped-design figures flagged not strictly comparable. Code: <code>projects/04_india_employment_plfs/analysis.py</code> · SQL: <code>projects/04_india_employment_plfs/queries.sql</code></p>
+ </div>
+</section>
+<section id="05_state_inflation_cpi">
+ <div class="num">05</div>
+ <div>
+  <p class="kicker">Real data</p><h2>State-wise Inflation — CPI</h2><p class="q">Is there one Indian inflation rate?</p>
+  <img src="charts/cpi_states.jpg" alt="State-wise Inflation — CPI chart">
+  <blockquote>There is no single Indian inflation rate: since 2024, average CPI inflation ran at 6.55% in Kerala but only 1.89% in Delhi - and vegetable inflation swung between -27.6% and 60.5%, so food shocks hit states very unevenly.</blockquote>
+  <p><strong>Recommendation.</strong> Salary revisions, pricing and welfare indexation should use state-level CPI, not the national headline.</p>
+  <p class="method"><strong>Method &amp; source.</strong> MoSPI CPI via India Data Portal: state × month × commodity panel, 2014–2025 (extract committed). Compared state averages since 2024 and food-component volatility. Code: <code>projects/05_state_inflation_cpi/analysis.py</code> · SQL: <code>projects/05_state_inflation_cpi/queries.sql</code></p>
+ </div>
+</section>
+<section id="06_telco_churn">
+ <div class="num">06</div>
+ <div>
+  <p class="kicker">Real data</p><h2>Telco Churn</h2><p class="q">When do customers actually leave?</p>
+  <img src="charts/churn_drivers.jpg" alt="Telco Churn chart">
+  <blockquote>Churn is decided early and by contract: month-to-month customers churn at 42.7% vs 2.8% on two-year plans, and 53.3% of customers in their first 6 months leave vs 14.0% after two years.</blockquote>
+  <p><strong>Recommendation.</strong> Spend retention budget in months 1-6 (onboarding, first-bill shock calls) and convert month-to-month users to annual plans before month 6.</p>
+  <p class="method"><strong>Method &amp; source.</strong> IBM Telco Customer Churn dataset (7,043 customers), public mirror of the Kaggle dataset. Segmented churn by contract type and tenure band. Code: <code>projects/06_telco_churn/analysis.py</code> · SQL: <code>projects/06_telco_churn/queries.sql</code></p>
+ </div>
+</section>
+<footer>Sources: Kaggle (food delivery, telco churn via IBM mirror), NPCI UPI statistics, Inside Airbnb (CC BY 4.0, Bangkok snapshot — no Indian city in current release), MoSPI PLFS published aggregates, MoSPI CPI via India Data Portal. No sample data is presented as real; where only published aggregates are public, that is stated on the project. Analysis code and SQL for every project are in the GitHub repository.</footer>
+</div></body></html>

@@ -1,0 +1,10 @@
+{
+  "customers": 7043,
+  "overall_churn_pct": 26.5,
+  "month_to_month_churn_pct": 42.7,
+  "two_year_churn_pct": 2.8,
+  "churn_first_6m_pct": 53.3,
+  "churn_25m_plus_pct": 14.0,
+  "insight": "Churn is decided early and by contract: month-to-month customers churn at 42.7% vs 2.8% on two-year plans, and 53.3% of customers in their first 6 months leave vs 14.0% after two years.",
+  "recommendation": "Spend retention budget in months 1-6 (onboarding, first-bill shock calls) and convert month-to-month users to annual plans before month 6."
+}

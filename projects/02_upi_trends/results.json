@@ -1,0 +1,11 @@
+{
+  "years": "2023-2025",
+  "volume_2025_bn": 228.3,
+  "value_2025_inr_trillion": 299.7,
+  "avg_ticket_first": 1555,
+  "avg_ticket_last": 1313,
+  "volume_growth_pct": 94.1,
+  "value_growth_pct": 63.9,
+  "insight": "UPI growth is a small-ticket story: volume rose 94.1% (2023-25) while value rose 63.9%, so the average ticket fell from Rs 1555 to Rs 1313 - chai-stall payments, not big transfers, drive the rail.",
+  "recommendation": "Fintechs should optimise for sub-Rs 500 merchant payments (speed, offline tolerance, vernacular UX), not high-value transfer features."
+}

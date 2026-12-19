@@ -1,0 +1,12 @@
+{
+  "months": "2014-01-01 to 2025-12-01",
+  "states": 36,
+  "highest_state": "Kerala",
+  "highest_avg_pct": 6.55,
+  "lowest_state": "Delhi",
+  "lowest_avg_pct": 1.89,
+  "vegetable_inflation_max_pct": 60.5,
+  "vegetable_inflation_min_pct": -27.6,
+  "insight": "There is no single Indian inflation rate: since 2024, average CPI inflation ran at 6.55% in Kerala but only 1.89% in Delhi - and vegetable inflation swung between -27.6% and 60.5%, so food shocks hit states very unevenly.",
+  "recommendation": "Salary revisions, pricing and welfare indexation should use state-level CPI, not the national headline."
+}
